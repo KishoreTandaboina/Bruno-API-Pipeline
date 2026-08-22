@@ -1,0 +1,5 @@
+name: QA
+variables:
+  - name: baseURL
+    value: https://jsonplaceholder.typicode.com
+    description: ""
