@@ -1,0 +1,42 @@
+info:
+  name: GraphQL
+  type: graphql
+  seq: 1
+
+graphql:
+  method: POST
+  url: "{{graphqlURL}}"
+  body:
+    query: |-
+      query Query {
+        country(code: "BR") {
+          name
+          native
+          capital
+          emoji
+          currency
+          languages {
+            code
+            name
+          }
+        }
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.errors
+      operator: isUndefined
+    - expression: res.body.data.country.name
+      operator: eq
+      value: Brazil
+
+settings:
+  encodeUrl: true
+  timeout: 30000
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

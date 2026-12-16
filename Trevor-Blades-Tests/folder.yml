@@ -1,0 +1,7 @@
+info:
+  name: Trevor-Blades-Tests
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

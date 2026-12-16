@@ -1,0 +1,29 @@
+info:
+  name: User
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseURL}}/posts"
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.headers['content-type']
+      operator: eq
+      value: application/json; charset=utf-8
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+
+settings:
+  encodeUrl: true
+  timeout: 30000
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
