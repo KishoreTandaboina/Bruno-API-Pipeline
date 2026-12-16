@@ -1,0 +1,28 @@
+info:
+  name: Get-Users
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseURL}}/users"
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isArray
+    - expression: res.body[0].id
+      operator: isNumber
+
+settings:
+  encodeUrl: true
+  timeout: 30000
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: This request retrieves a list of users from the JSONPlaceholder API.

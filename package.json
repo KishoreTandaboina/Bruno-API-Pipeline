@@ -1,0 +1,21 @@
+{
+  "name": "bruno-api-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bruno API collection with daily execution reports.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KishoreTandaboina/Bruno-API-Pipeline.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "report": "node scripts/run-with-report.js",
+    "report:all": "node scripts/run-with-report.js --all",
+    "test": "node scripts/run-with-report.js --all"
+  },
+  "devDependencies": {
+    "@usebruno/cli": "4.4.0"
+  }
+}

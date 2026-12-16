@@ -3,3 +3,6 @@ variables:
   - name: baseURL
     value: https://jsonplaceholder.typicode.com
     description: ""
+  - name: graphqlURL
+    value: https://countries.trevorblades.com/graphql
+    description: ""

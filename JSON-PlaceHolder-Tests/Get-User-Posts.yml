@@ -1,0 +1,27 @@
+info:
+  name: Get-User-Posts
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseURL}}/posts/"
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.body
+      operator: isNotEmpty
+    - expression: res.body
+      operator: isDefined
+    - expression: res.body[0].userId
+      operator: isNumber
+    - expression: res.body[99].title
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 30000
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

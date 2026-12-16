@@ -1,0 +1,16 @@
+# Execution reports contain response data
+reports/
+
+# Dependencies
+node_modules/
+
+# Local secrets (Bruno reads .env for {{process.env.*}} variables)
+.env
+.env.*
+!.env.example
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+node_modules

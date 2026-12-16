@@ -1,0 +1,7 @@
+info:
+  name: JSON-PlaceHolder-Tests
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
